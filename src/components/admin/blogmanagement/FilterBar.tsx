@@ -31,7 +31,7 @@ export function FilterBar({
   onSortByChange
 }: FilterBarProps) {
   return (
-    <Card>
+    <Card className="bg-white">
       <CardContent className="pt-6">
         <div className="flex flex-col md:flex-row gap-4">
           <div className="flex-1">
@@ -41,50 +41,50 @@ export function FilterBar({
                 placeholder="Tìm kiếm bài viết..."
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className="pl-10"
+                className="pl-10 bg-white text-black"
               />
             </div>
           </div>
           <div className="flex gap-2 flex-wrap">
             <Select value={categoryFilter} onValueChange={onCategoryFilterChange}>
-              <SelectTrigger className="w-[180px]">
+              <SelectTrigger className="w-[180px] bg-white text-black focus:ring-0 focus:ring-offset-0 border-gray-300">
                 <Filter className="w-4 h-4 mr-2" />
                 <SelectValue placeholder="Danh mục" />
               </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all" className='data-[highlighted]:bg-red-600 '>Tất cả danh mục</SelectItem>
-                <SelectItem value="Tin tức" className='data-[highlighted]:bg-red-600 '>Tin tức</SelectItem>
-                <SelectItem value="Hướng dẫn" className='data-[highlighted]:bg-red-600'>Hướng dẫn</SelectItem>
-                <SelectItem value="Review" className='data-[highlighted]:bg-red-600'>Review</SelectItem>
-                <SelectItem value="Công nghệ" className='data-[highlighted]:bg-red-600'>Công nghệ</SelectItem>
-                <SelectItem value="Sản phẩm" className='data-[highlighted]:bg-red-600'>Sản phẩm</SelectItem>
-                <SelectItem value="Pháp lý" className='data-[highlighted]:bg-red-600'>Pháp lý</SelectItem>
-                <SelectItem value="Nhiếp ảnh" className='data-[highlighted]:bg-red-600'>Nhiếp ảnh</SelectItem>
-                <SelectItem value="Bảo trì" className='data-[highlighted]:bg-red-600'>Bảo trì</SelectItem>
+              <SelectContent className="bg-white">
+                <SelectItem value="all" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Tất cả danh mục</SelectItem>
+                <SelectItem value="Tin tức" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Tin tức</SelectItem>
+                <SelectItem value="Hướng dẫn" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Hướng dẫn</SelectItem>
+                <SelectItem value="Review" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Review</SelectItem>
+                <SelectItem value="Công nghệ" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Công nghệ</SelectItem>
+                <SelectItem value="Sản phẩm" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Sản phẩm</SelectItem>
+                <SelectItem value="Pháp lý" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Pháp lý</SelectItem>
+                <SelectItem value="Nhiếp ảnh" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Nhiếp ảnh</SelectItem>
+                <SelectItem value="Bảo trì" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Bảo trì</SelectItem>
               </SelectContent>
             </Select>
 
             <Select value={statusFilter} onValueChange={onStatusFilterChange}>
-              <SelectTrigger className="w-[180px]">
+              <SelectTrigger className="w-[180px] bg-white text-black focus:ring-0 focus:ring-offset-0 border-gray-300">
                 <Filter className="w-4 h-4 mr-2" />
                 <SelectValue placeholder="Trạng thái" />
               </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all" className='data-[highlighted]:bg-red-600'>Tất cả trạng thái</SelectItem>
-                <SelectItem value="published" className='data-[highlighted]:bg-red-600'>Đã xuất bản</SelectItem>
-                <SelectItem value="draft" className='data-[highlighted]:bg-red-600'>Bản nháp</SelectItem>
+              <SelectContent className="bg-white">
+                <SelectItem value="all" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Tất cả trạng thái</SelectItem>
+                <SelectItem value="published" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Đã xuất bản</SelectItem>
+                <SelectItem value="draft" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Bản nháp</SelectItem>
               </SelectContent>
             </Select>
 
             <Select value={sortBy} onValueChange={onSortByChange}>
-              <SelectTrigger className="w-[180px]">
+              <SelectTrigger className="w-[180px] bg-white text-black focus:ring-0 focus:ring-offset-0 border-gray-300">
                 <ArrowUpDown className="w-4 h-4 mr-2" />
                 <SelectValue placeholder="Sắp xếp" />
               </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="date" className='data-[highlighted]:bg-red-600'>Ngày đăng</SelectItem>
-                <SelectItem value="title" className='data-[highlighted]:bg-red-600'>Tiêu đề</SelectItem>
-                <SelectItem value="author" className='data-[highlighted]:bg-red-600'>Tác giả</SelectItem>
+              <SelectContent className="bg-white">
+                <SelectItem value="date" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Ngày đăng</SelectItem>
+                <SelectItem value="title" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Tiêu đề</SelectItem>
+                <SelectItem value="author" className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white">Tác giả</SelectItem>
               </SelectContent>
             </Select>
           </div>

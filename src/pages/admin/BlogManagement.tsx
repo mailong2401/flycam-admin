@@ -11,7 +11,6 @@ import {
 import { useNavigate } from 'react-router-dom'
 
 // Import các components đã tách
-import { BlogHeader } from '@/components/admin/blogmanagement/Header'
 import { FilterBar } from '@/components/admin/blogmanagement/FilterBar'
 import { BlogTable } from '@/components/admin/blogmanagement/BlogTable'
 import { DeleteDialog } from '@/components/admin/blogmanagement/DeleteDialog'
@@ -66,11 +65,17 @@ export default function BlogManagement() {
 
     // Filter by search query
     if (searchQuery) {
-      filtered = filtered.filter(post =>
-        post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.content.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.author.toLowerCase().includes(searchQuery.toLowerCase())
-      )
+      filtered = filtered.filter(post => {
+        const title = post.title_vi || post.title || ''
+        const content = post.content_vi || post.content || ''
+        const excerpt = post.excerpt_vi || post.excerpt || ''
+        const author = post.author || ''
+
+        return title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          content.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          author.toLowerCase().includes(searchQuery.toLowerCase())
+      })
     }
 
     // Filter by category
@@ -92,12 +97,12 @@ export default function BlogManagement() {
           bValue = new Date(b.date || '').getTime()
           break
         case 'title':
-          aValue = a.title.toLowerCase()
-          bValue = b.title.toLowerCase()
+          aValue = (a.title_vi || a.title || '').toLowerCase()
+          bValue = (b.title_vi || b.title || '').toLowerCase()
           break
         case 'author':
-          aValue = a.author.toLowerCase()
-          bValue = b.author.toLowerCase()
+          aValue = (a.author || '').toLowerCase()
+          bValue = (b.author || '').toLowerCase()
           break
       }
       return sortOrder === 'asc' ? (aValue > bValue ? 1 : -1) : (bValue > aValue ? 1 : -1)
@@ -145,16 +150,16 @@ export default function BlogManagement() {
 
   const getCategoryBadgeColor = (category: string) => {
     const colors: Record<string, string> = {
-      'Tin tức': 'bg-blue-100 text-blue-800 hover:bg-blue-200',
-      'Hướng dẫn': 'bg-green-100 text-green-800 hover:bg-green-200',
-      'Review': 'bg-purple-100 text-purple-800 hover:bg-purple-200',
-      'Công nghệ': 'bg-orange-100 text-orange-800 hover:bg-orange-200',
-      'Sản phẩm': 'bg-pink-100 text-pink-800 hover:bg-pink-200',
-      'Pháp lý': 'bg-yellow-100 text-yellow-800 hover:bg-yellow-200',
-      'Nhiếp ảnh': 'bg-indigo-100 text-indigo-800 hover:bg-indigo-200',
-      'Bảo trì': 'bg-teal-100 text-teal-800 hover:bg-teal-200',
+      'Tin tức': 'bg-red-100 text-red-800 hover:bg-red-200',
+      'Hướng dẫn': 'bg-red-100 text-red-800 hover:bg-red-200',
+      'Review': 'bg-red-100 text-red-800 hover:bg-red-200',
+      'Công nghệ': 'bg-red-100 text-red-800 hover:bg-red-200',
+      'Sản phẩm': 'bg-red-100 text-red-800 hover:bg-red-200',
+      'Pháp lý': 'bg-red-100 text-red-800 hover:bg-red-200',
+      'Nhiếp ảnh': 'bg-red-100 text-red-800 hover:bg-red-200',
+      'Bảo trì': 'bg-red-100 text-red-800 hover:bg-red-200',
     }
-    return colors[category] || 'bg-gray-100 text-gray-800 hover:bg-gray-200'
+    return colors[category] || 'bg-red-100 text-red-800 hover:bg-red-200'
   }
 
   const handleDownloadImage = (url: string, filename: string) => {
@@ -196,8 +201,6 @@ export default function BlogManagement() {
 
   return (
     <div className="space-y-6">
-      <BlogHeader />
-
       <FilterBar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}

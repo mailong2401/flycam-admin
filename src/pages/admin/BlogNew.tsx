@@ -37,7 +37,7 @@ export default function BlogNew() {
                 variant="ghost"
                 size="sm"
                 onClick={() => navigate('/admin/dashboard')}
-                className="gap-2 hover:bg-gray-800"
+                className="gap-2 hover:bg-blue-50 hover:text-blue-600"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Quay lại Dashboard
@@ -50,8 +50,8 @@ export default function BlogNew() {
               </div>
             </div>
             <div className="flex gap-3">
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 onClick={handleCancel}
                 disabled={isSubmitting}
                 className='hover:bg-gray-800'

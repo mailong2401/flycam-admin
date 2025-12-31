@@ -30,3 +30,7 @@ dist-ssr
 .env.development
 .env.production
 .env.test
+# CMS uploaded images (optional - remove this line if you want to commit uploaded images)
+# src/assets/cms-uploads/
+
+.claude/

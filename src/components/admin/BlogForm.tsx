@@ -434,8 +434,8 @@ export const BlogForm: React.FC<BlogFormProps> = ({
         </div>
 
         {/* Thông tin tự động tạo */}
-        <div className="bg-gray-50 border border-gray-200 rounded-lg p-3">
-          <p className="text-xs text-gray-600">
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
+          <p className="text-xs text-blue-700">
             ℹ️ <strong>Tự động tạo:</strong> URL Slug, Meta Title, Meta Description sẽ được tạo tự động từ tiêu đề và tóm tắt.
           </p>
         </div>
@@ -475,36 +475,36 @@ export const BlogForm: React.FC<BlogFormProps> = ({
 
         {/* Danh mục */}
         <div className="space-y-2">
-          <Label htmlFor="category" className="text-gray-900 dark:text-white">
+          <Label htmlFor="category" className="text-white">
             Danh mục *
           </Label>
           <select
             id="category"
             value={formData.category}
             onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-            className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 hover:bg-blue-50"
             disabled={isSubmitting || uploading}
           >
             {categories.map((cat) => (
-              <option key={cat} value={cat} className="text-gray-900">{cat}</option>
+              <option key={cat} value={cat} className="text-gray-900 bg-white">{cat}</option>
             ))}
           </select>
         </div>
 
         {/* Trạng thái */}
         <div className="space-y-2">
-          <Label htmlFor="status" className="text-gray-900 dark:text-white">
+          <Label htmlFor="status" className="text-white">
             Trạng thái
           </Label>
           <select
             id="status"
             value={formData.status}
             onChange={(e) => setFormData({ ...formData, status: e.target.value as 'draft' | 'published' })}
-            className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 hover:bg-blue-50"
             disabled={isSubmitting || uploading}
           >
-            <option value="draft" className="text-gray-900">Bản nháp</option>
-            <option value="published" className="text-gray-900">Xuất bản</option>
+            <option value="draft" className="text-gray-900 bg-white">Bản nháp</option>
+            <option value="published" className="text-gray-900 bg-white">Xuất bản</option>
           </select>
         </div>
 

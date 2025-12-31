@@ -47,18 +47,18 @@ export function ActionMenu({
           <Button
             variant="outline"
             size="sm"
-            className="h-8 w-8 p-0 hover:bg-vibrant-red"
+            className="h-8 w-8 p-0 bg-white text-black hover:bg-white hover:text-black focus:ring-0 focus:ring-offset-0 border-gray-300 transition-none"
           >
             <MoreVertical className="h-4 w-4" />
           </Button>
         </DropdownMenuTrigger>
 
-        <DropdownMenuContent align="end">
-          <DropdownMenuLabel>Thao tác</DropdownMenuLabel>
+        <DropdownMenuContent align="end" className="bg-white">
+          <DropdownMenuLabel className="text-black">Thao tác</DropdownMenuLabel>
           <DropdownMenuSeparator />
 
           <DropdownMenuItem
-            className="data-[highlighted]:bg-red-600"
+            className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white"
             onClick={() => {
               setOpen(false)
               onEdit(post)
@@ -70,7 +70,7 @@ export function ActionMenu({
 
           {post.status === 'draft' && (
             <DropdownMenuItem
-              className="data-[highlighted]:bg-red-600"
+              className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white"
               onClick={() => {
                 setOpen(false)
                 window.open(`/blog/${post.id}`, '_blank')
@@ -82,7 +82,7 @@ export function ActionMenu({
           )}
 
           <DropdownMenuItem
-            className="data-[highlighted]:bg-red-600"
+            className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white"
             onClick={() => {
               setOpen(false)
               onToggleVisibility(post)
@@ -103,7 +103,7 @@ export function ActionMenu({
 
           {post.image && (
             <DropdownMenuItem
-              className="data-[highlighted]:bg-red-600"
+              className="text-black data-[highlighted]:bg-red-600 data-[highlighted]:text-white"
               onClick={() => {
                 setOpen(false)
                 onDownloadImage(post.image!, post.title)
@@ -117,7 +117,7 @@ export function ActionMenu({
           <DropdownMenuSeparator />
 
           <DropdownMenuItem
-            className="font-semibold data-[highlighted]:bg-red-600"
+            className="text-black font-semibold data-[highlighted]:bg-red-600 data-[highlighted]:text-white"
             onClick={() => {
               setOpen(false)
               onDelete(post.id!)

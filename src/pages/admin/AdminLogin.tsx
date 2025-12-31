@@ -52,23 +52,23 @@ const AdminLogin = () => {
 
   // ... rest of the component remains the same
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-gray-50 to-gray-100 p-4">
-      <Card className="w-full max-w-md border shadow-lg">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 via-sky-50 to-indigo-50 p-4">
+      <Card className="w-full max-w-md border shadow-xl bg-white/95 backdrop-blur-sm">
         <CardHeader className="space-y-1 text-center">
           <div className="flex justify-center mb-4">
             <div className="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center">
               <LogIn className="h-8 w-8 text-primary" />
             </div>
           </div>
-          <CardTitle className="text-2xl font-bold">Admin Login</CardTitle>
-          <CardDescription>
+          <CardTitle className="text-2xl font-bold text-pure-black">Admin Login</CardTitle>
+          <CardDescription className='text-pure-black'>
             Đăng nhập vào hệ thống quản trị Flycam Hitek
           </CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label className='text-pure-black' htmlFor="email">Email</Label>
               <Input
                 id="email"
                 type="email"
@@ -80,7 +80,7 @@ const AdminLogin = () => {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Mật khẩu</Label>
+              <Label className='text-pure-black' htmlFor="password">Mật khẩu</Label>
               <Input
                 id="password"
                 type="password"
@@ -101,8 +101,8 @@ const AdminLogin = () => {
           </form>
           
           <div className="mt-6 pt-6 border-t">
-            <p className="text-sm text-center text-muted-foreground">
-              © 2024 Flycam Hitek. Phiên bản quản trị.
+            <p className="text-sm text-center text-pure-black">
+              © 2025 Flycam Hitek. Phiên bản quản trị.
             </p>
           </div>
         </CardContent>

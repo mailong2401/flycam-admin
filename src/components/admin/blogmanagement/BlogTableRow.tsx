@@ -29,7 +29,7 @@ export function BlogTableRow({
   getCategoryBadgeColor
 }: BlogTableRowProps) {
   return (
-    <TableRow key={post.id} className="hover:bg-gray-50 dark:hover:bg-gray-800">
+    <TableRow key={post.id} className="hover:bg-blue-50/50">
       <TableCell>
         <div className="flex items-center gap-3">
           <div 
@@ -49,17 +49,10 @@ export function BlogTableRow({
             </div>
           </div>
           <div className="min-w-0">
-            <div className="font-medium text-gray-900 dark:text-white truncate">
-              {post.title}
-            </div>
-            <div className="text-sm text-gray-500 line-clamp-1">
-              {post.excerpt ? (
-                post.excerpt.length > 15 
-                  ? post.excerpt.substring(0, 15) + "..." 
-                  : post.excerpt
-              ) : (
-                <span className="text-gray-400 italic">Không có mô tả</span>
-              )}
+            <div className="font-medium text-gray-900 truncate">
+              {((post.title_vi || post.title || '').length > 15
+                ? (post.title_vi || post.title || '').substring(0, 15) + "..."
+                : (post.title_vi || post.title))}
             </div>
             {post.image && (
               <div className="text-xs text-gray-400 mt-1 flex items-center gap-1">
@@ -75,7 +68,7 @@ export function BlogTableRow({
         </Badge>
       </TableCell>
       <TableCell className="text-sm">
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 text-black">
           <User className="h-3 w-3 text-gray-400" />
           {post.author}
         </div>

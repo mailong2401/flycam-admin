@@ -37,24 +37,24 @@ export function BlogTable({
   getCategoryBadgeColor
 }: BlogTableProps) {
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Danh sách bài viết</CardTitle>
-        <CardDescription>
+    <Card className="bg-white border-gray-300 shadow-sm">
+      <CardHeader className="bg-white border-b border-gray-300 pb-4">
+        <CardTitle className="text-black text-xl font-semibold">Danh sách bài viết</CardTitle>
+        <CardDescription className="text-gray-600 text-sm mt-1">
           {posts.length} bài viết
         </CardDescription>
       </CardHeader>
-      <CardContent>
-        <div className="rounded-md border">
+      <CardContent className="bg-white pt-6">
+        <div className="rounded-lg border border-gray-300 overflow-hidden">
           <Table>
             <TableHeader>
-              <TableRow>
-                <TableHead className="w-[300px]">Bài viết</TableHead>
-                <TableHead>Danh mục</TableHead>
-                <TableHead>Tác giả</TableHead>
-                <TableHead>Trạng thái</TableHead>
-                <TableHead>Ngày đăng</TableHead>
-                <TableHead className="text-right">Thao tác</TableHead>
+              <TableRow className="bg-gray-50 hover:bg-gray-50">
+                <TableHead className="w-[300px] font-semibold text-gray-700">Bài viết</TableHead>
+                <TableHead className="font-semibold text-gray-700">Danh mục</TableHead>
+                <TableHead className="font-semibold text-gray-700">Tác giả</TableHead>
+                <TableHead className="font-semibold text-gray-700">Trạng thái</TableHead>
+                <TableHead className="font-semibold text-gray-700">Ngày đăng</TableHead>
+                <TableHead className="text-right font-semibold text-gray-700">Thao tác</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>

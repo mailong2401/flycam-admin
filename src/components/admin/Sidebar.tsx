@@ -21,7 +21,7 @@ const Sidebar = () => {
     {
       title: 'Quản lý Blog',
       icon: <FileText className="h-5 w-5" />,
-      path: '/admin/blog',
+      path: '/admin/dashboard',
     },
   ];
 
@@ -43,7 +43,7 @@ const Sidebar = () => {
 
       <aside
         className={cn(
-          "fixed left-0 top-0 z-40 h-screen w-64 border-r bg-secondary transition-transform lg:translate-x-0",
+          "fixed left-0 top-0 z-40 h-screen w-64 border-r bg-white shadow-lg transition-transform lg:translate-x-0",
           isOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
@@ -57,7 +57,7 @@ const Sidebar = () => {
               alt="Hitek Flycam Admin" 
               className="h-10 w-10"
             />
-            <span className="text-lg">Flycam Admin</span>
+            <span className="text-lg text-pure-black">Flycam Admin</span>
           </div>
         </div>
 
@@ -68,10 +68,10 @@ const Sidebar = () => {
               to={item.path}
               onClick={() => setIsOpen(false)}
               className={cn(
-                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:bg-vibrant-red",
+                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm transition-colors hover:text-red-600",
                 location.pathname === item.path
-                  ? "bg-accent font-medium"
-                  : "text-muted-foreground"
+                  ? "text-red-600 font-medium"
+                  : "text-gray-600"
               )}
             >
               {item.icon}
@@ -83,7 +83,7 @@ const Sidebar = () => {
         <div className="border-t p-4">
           <Button
             variant="ghost"
-            className="w-full justify-start gap-3 hover:bg-vibrant-red"
+            className="w-full justify-start gap-3 hover:bg-red-50 hover:text-red-600 text-gray-600"
             onClick={handleLogout}
           >
             <LogOut className="h-4 w-4" />

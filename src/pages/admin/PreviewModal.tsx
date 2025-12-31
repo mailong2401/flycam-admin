@@ -102,7 +102,7 @@ export function PreviewModal({ isOpen, onClose, post, allPosts, mode }: PreviewM
 
         {/* Hero Section giống Blog.tsx */}
         {mode === 'single' && post ? (
-          <div className="mb-8 p-6 bg-gradient-to-br from-gray-50 to-gray-100 dark:from-gray-900 dark:to-gray-800 rounded-xl">
+          <div className="mb-8 p-6 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl">
             <div className="flex flex-col md:flex-row items-center gap-6">
               <div className="md:w-1/3">
                 <img
@@ -115,10 +115,10 @@ export function PreviewModal({ isOpen, onClose, post, allPosts, mode }: PreviewM
                 <Badge variant={post.status === 'published' ? 'default' : 'secondary'} className="mb-3">
                   {post.status === 'published' ? 'Công khai' : 'Bản nháp'}
                 </Badge>
-                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+                <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-3">
                   {post.title}
                 </h2>
-                <p className="text-gray-600 dark:text-gray-300 mb-4">
+                <p className="text-gray-600 mb-4">
                   {post.excerpt || post.content?.substring(0, 200) + "..."}
                 </p>
                 <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500">

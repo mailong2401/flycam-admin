@@ -8,7 +8,6 @@ import ProtectedRoute from "./components/admin/ProtectedRoute";
 // Admin Pages
 import AdminLogin from "./pages/admin/AdminLogin";
 import Dashboard from "./pages/admin/Dashboard";
-import BlogManagement from "./pages/admin/BlogManagement";
 import BlogNew from "./pages/admin/BlogNew";
 import BlogEdit from "./pages/admin/BlogEdit";
 
@@ -50,16 +49,7 @@ const App = () => {
                   </ProtectedRoute>
                 }
               />
-              
-              <Route
-                path="/admin/blog"
-                element={
-                  <ProtectedRoute>
-                    <BlogManagement />
-                  </ProtectedRoute>
-                }
-              />
-              
+
               <Route
                 path="/admin/blog/new"
                 element={
