@@ -83,7 +83,7 @@ export default function RichTextEditorQuill({ value, onChange }: Props) {
         return;
       }
 
-      const functionUrl = "https://gdinjingcaxasxcenmbq.supabase.co/functions/v1/youtube-metadata";
+      const functionUrl = "https://jrebqfnmjduwyfjacrgq.supabase.co/functions/v1/youtube-metadata";
 
       const response = await fetch(functionUrl, {
         method: "POST",
