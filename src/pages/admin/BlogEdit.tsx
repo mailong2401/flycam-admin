@@ -59,14 +59,14 @@ export default function BlogEdit() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-white">
         <Sidebar />
         <main className="lg:pl-64">
           <div className="p-6">
             <div className="flex justify-center items-center h-96">
               <div className="text-center">
-                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
-                <p className="text-gray-600 font-medium">Đang tải bài viết...</p>
+                <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-red-600 mx-auto mb-4"></div>
+                <p className="text-gray-800 font-medium">Đang tải bài viết...</p>
               </div>
             </div>
           </div>
@@ -77,15 +77,15 @@ export default function BlogEdit() {
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-screen bg-white">
         <Sidebar />
         <main className="lg:pl-64">
           <div className="p-6">
             <div className="text-center py-12">
-              <h3 className="text-lg font-medium text-foreground mb-2">Bài viết không tồn tại</h3>
-              <Button 
+              <h3 className="text-lg font-medium text-black mb-2">Bài viết không tồn tại</h3>
+              <Button
                 onClick={() => navigate('/admin/blog')}
-                className="mt-4"
+                className="mt-4 bg-red-600 hover:bg-red-700 text-white"
               >
                 Quay lại danh sách
               </Button>
@@ -97,9 +97,9 @@ export default function BlogEdit() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-white">
       <Sidebar />
-      
+
       <main className="lg:pl-64">
         <div className="p-6">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
@@ -108,40 +108,40 @@ export default function BlogEdit() {
                 variant="ghost"
                 size="sm"
                 onClick={() => navigate('/admin/dashboard')}
-                className="gap-2 hover:bg-blue-50 hover:text-blue-600"
+                className="gap-2 hover:bg-red-50 hover:text-red-600 text-black"
               >
                 <ArrowLeft className="h-4 w-4" />
                 Quay lại Dashboard
               </Button>
               <div>
-                <h1 className="text-3xl font-bold text-foreground">Chỉnh sửa bài viết</h1>
-                <p className="text-sm text-muted-foreground mt-1">
+                <h1 className="text-3xl font-bold text-black">Chỉnh sửa bài viết</h1>
+                <p className="text-sm text-gray-600 mt-1">
                   Chỉnh sửa bài viết: {post.title}
                 </p>
               </div>
             </div>
             <div className="flex gap-3">
               <Button
-                variant="outline"
                 onClick={handleCancel}
                 disabled={isSubmitting}
-                className="hover:bg-gray-50"
+                className="bg-white hover:bg-gray-100 text-black border border-gray-300"
               >
                 Hủy
               </Button>
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
                 form="blog-form"
                 disabled={isSubmitting}
+                className="bg-red-600 hover:bg-red-700 text-white"
               >
                 {isSubmitting ? 'Đang lưu...' : 'Cập nhật'}
               </Button>
             </div>
           </div>
 
-          <Card>
+          <Card className="bg-white border-gray-200">
             <CardHeader>
-              <CardTitle>Thông tin bài viết</CardTitle>
+              <CardTitle className="text-black">Thông tin bài viết</CardTitle>
             </CardHeader>
             <CardContent>
               <BlogForm

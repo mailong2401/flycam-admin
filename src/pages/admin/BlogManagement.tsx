@@ -1,13 +1,6 @@
 import { useState, useEffect } from 'react'
-import { BlogForm } from '@/components/admin/BlogForm'
 import { BlogPost } from '@/types'
 import { supabase } from '@/services/supabase'
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog'
 import { useNavigate } from 'react-router-dom'
 
 // Import các components đã tách
@@ -23,8 +16,6 @@ export default function BlogManagement() {
   const [posts, setPosts] = useState<BlogPost[]>([])
   const [filteredPosts, setFilteredPosts] = useState<BlogPost[]>([])
   const [loading, setLoading] = useState(true)
-  const [showForm, setShowForm] = useState(false)
-  const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null)
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null)
   const [searchQuery, setSearchQuery] = useState('')
   const [categoryFilter, setCategoryFilter] = useState('all')
@@ -112,8 +103,7 @@ export default function BlogManagement() {
   }
 
   const handleEdit = (post: BlogPost) => {
-    setSelectedPost(post)
-    setShowForm(true)
+    navigate(`/admin/blog/edit/${post.id}`)
   }
 
   const handleDelete = async (id: string) => {
@@ -223,26 +213,6 @@ export default function BlogManagement() {
         onDelete={setDeleteConfirm}
         getCategoryBadgeColor={getCategoryBadgeColor}
       />
-
-      {/* Form Dialog */}
-      <Dialog open={showForm} onOpenChange={setShowForm}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>
-              {selectedPost ? "Chỉnh sửa bài viết" : "Tạo bài viết mới"}
-            </DialogTitle>
-          </DialogHeader>
-
-          {/* Form */}
-          <BlogForm
-            post={selectedPost}
-            onSuccess={() => {
-              setShowForm(false)
-              fetchPosts()
-            }}
-          />
-        </DialogContent>
-      </Dialog>
 
       <DeleteDialog
         isOpen={!!deleteConfirm}

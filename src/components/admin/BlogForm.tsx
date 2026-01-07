@@ -354,8 +354,8 @@ export const BlogForm: React.FC<BlogFormProps> = ({
         {/* Tiêu đề */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Label htmlFor={titleField}>Tiêu đề {langLabel} *</Label>
-            <Badge variant={currentSeoChecks.hasTitle ? "default" : "outline"} className="text-xs">
+            <Label htmlFor={titleField} className="text-black">Tiêu đề {langLabel} *</Label>
+            <Badge variant={currentSeoChecks.hasTitle ? "default" : "outline"} className={`text-xs ${currentSeoChecks.hasTitle ? 'bg-red-600' : 'text-gray-500'}`}>
               {formData[titleField].length}/70
             </Badge>
           </div>
@@ -367,9 +367,9 @@ export const BlogForm: React.FC<BlogFormProps> = ({
             disabled={isSubmitting || uploading}
             placeholder={lang === 'vi' ? "Tiêu đề hấp dẫn, chứa từ khóa chính..." : "Attractive title, contains main keywords..."}
             maxLength={70}
-            className="placeholder:text-gray-400"
+            className="placeholder:text-gray-400 text-black bg-white border-gray-300 focus:ring-red-500"
           />
-          <p className="text-xs text-gray-500">
+          <p className="text-xs text-gray-600">
             Tiêu đề sẽ hiển thị trên Google. Tối ưu: 10-70 ký tự.
           </p>
         </div>
@@ -377,13 +377,17 @@ export const BlogForm: React.FC<BlogFormProps> = ({
         {/* Tóm tắt (Meta Description) */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Label htmlFor={excerptField}>Tóm tắt (Meta Description) {langLabel} {lang === 'vi' && '*'}</Label>
+            <Label htmlFor={excerptField} className="text-black">Tóm tắt (Meta Description) {langLabel} {lang === 'vi' && '*'}</Label>
             <Badge
               variant={
                 formData[excerptField].length === 0 ? "outline" :
                 (formData[excerptField].length >= 120 && formData[excerptField].length <= 160) ? "default" : "destructive"
               }
-              className="text-xs"
+              className={`text-xs ${
+                (formData[excerptField].length >= 120 && formData[excerptField].length <= 160) ? 'bg-red-600' :
+                (formData[excerptField].length === 0) ? 'text-gray-500' :
+                'text-white'
+              }`}
             >
               {formData[excerptField].length === 0 ? "Chưa nhập" :
               formData[excerptField].length < 120 ? `Thiếu ${120 - formData[excerptField].length} ký tự` :
@@ -403,9 +407,9 @@ export const BlogForm: React.FC<BlogFormProps> = ({
               : "Brief description of the article. This will appear in Google search results..."
             }
             maxLength={160}
-            className="placeholder:text-gray-400"
+            className="placeholder:text-gray-400 text-black bg-white border-gray-300 focus:ring-red-500"
           />
-          <div className="text-xs text-gray-500 space-y-1">
+          <div className="text-xs text-gray-600 space-y-1">
             <p>Đây là <strong>meta description</strong> hiển thị trên Google.</p>
             <p>Tối ưu: 120-160 ký tự, chứa từ khóa chính, kêu gọi hành động.</p>
           </div>
@@ -414,11 +418,11 @@ export const BlogForm: React.FC<BlogFormProps> = ({
         {/* Nội dung chính với RichTextEditor */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Label htmlFor={contentField}>Nội dung chi tiết {langLabel} {lang === 'vi' && '*'}</Label>
+            <Label htmlFor={contentField} className="text-black">Nội dung chi tiết {langLabel} {lang === 'vi' && '*'}</Label>
             <div className="flex gap-2">
               <Badge
                 variant={currentSeoChecks.hasHeadings ? "default" : "outline"}
-                className="text-xs"
+                className={`text-xs ${currentSeoChecks.hasHeadings ? 'bg-red-600' : 'text-gray-500'}`}
               >
                 {currentSeoChecks.hasHeadings ? "✓ Có heading" : "Chưa có heading"}
               </Badge>
@@ -434,8 +438,8 @@ export const BlogForm: React.FC<BlogFormProps> = ({
         </div>
 
         {/* Thông tin tự động tạo */}
-        <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-          <p className="text-xs text-blue-700">
+        <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+          <p className="text-xs text-red-700">
             ℹ️ <strong>Tự động tạo:</strong> URL Slug, Meta Title, Meta Description sẽ được tạo tự động từ tiêu đề và tóm tắt.
           </p>
         </div>
@@ -449,7 +453,7 @@ export const BlogForm: React.FC<BlogFormProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Tác giả */}
         <div className="space-y-2">
-          <Label htmlFor="author">Tác giả *</Label>
+          <Label htmlFor="author" className="text-black">Tác giả *</Label>
           <Input
             id="author"
             value={formData.author}
@@ -457,12 +461,13 @@ export const BlogForm: React.FC<BlogFormProps> = ({
             required
             disabled={isSubmitting || uploading}
             placeholder="Nhập tên tác giả"
+            className="text-black bg-white border-gray-300 focus:ring-red-500"
           />
         </div>
 
         {/* Ngày đăng */}
         <div className="space-y-2">
-          <Label htmlFor="date">Ngày đăng *</Label>
+          <Label htmlFor="date" className="text-black">Ngày đăng *</Label>
           <Input
             id="date"
             type="date"
@@ -470,49 +475,50 @@ export const BlogForm: React.FC<BlogFormProps> = ({
             onChange={(e) => setFormData({ ...formData, date: e.target.value })}
             required
             disabled={isSubmitting || uploading}
+            className="text-black bg-white border-gray-300 focus:ring-red-500"
           />
         </div>
 
         {/* Danh mục */}
         <div className="space-y-2">
-          <Label htmlFor="category" className="text-white">
+          <Label htmlFor="category" className="text-black">
             Danh mục *
           </Label>
           <select
             id="category"
             value={formData.category}
             onChange={(e) => setFormData({ ...formData, category: e.target.value })}
-            className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 hover:bg-blue-50"
+            className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-red-500 hover:bg-red-50"
             disabled={isSubmitting || uploading}
           >
             {categories.map((cat) => (
-              <option key={cat} value={cat} className="text-gray-900 bg-white">{cat}</option>
+              <option key={cat} value={cat} className="text-black bg-white">{cat}</option>
             ))}
           </select>
         </div>
 
         {/* Trạng thái */}
         <div className="space-y-2">
-          <Label htmlFor="status" className="text-white">
+          <Label htmlFor="status" className="text-black">
             Trạng thái
           </Label>
           <select
             id="status"
             value={formData.status}
             onChange={(e) => setFormData({ ...formData, status: e.target.value as 'draft' | 'published' })}
-            className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 hover:bg-blue-50"
+            className="flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-black focus:outline-none focus:ring-2 focus:ring-red-500 hover:bg-red-50"
             disabled={isSubmitting || uploading}
           >
-            <option value="draft" className="text-gray-900 bg-white">Bản nháp</option>
-            <option value="published" className="text-gray-900 bg-white">Xuất bản</option>
+            <option value="draft" className="text-black bg-white">Bản nháp</option>
+            <option value="published" className="text-black bg-white">Xuất bản</option>
           </select>
         </div>
 
         {/* Image Preview */}
         <div className="md:col-span-2 space-y-2">
           <div className="flex items-center justify-between">
-            <Label>Hình ảnh chính *</Label>
-            <Badge variant={formData.image ? "default" : "outline"} className="text-xs">
+            <Label className="text-black">Hình ảnh chính *</Label>
+            <Badge variant={formData.image ? "default" : "outline"} className={`text-xs ${formData.image ? 'bg-red-600' : 'text-gray-500'}`}>
               {formData.image ? "✓ Có ảnh" : "Chưa có ảnh"}
             </Badge>
           </div>
@@ -557,9 +563,9 @@ export const BlogForm: React.FC<BlogFormProps> = ({
                 onChange={(e) => setFormData({ ...formData, image: e.target.value })}
                 placeholder="Nhập URL ảnh từ internet (https://...)"
                 disabled={isSubmitting || uploading}
-                className='placeholder:text-gray-400 flex-1'
+                className='placeholder:text-gray-400 flex-1 text-black bg-white border-gray-300 focus:ring-red-500'
               />
-              <span className="text-sm text-gray-500 self-center">hoặc</span>
+              <span className="text-sm text-gray-600 self-center">hoặc</span>
               <input
                 type="file"
                 ref={fileInputRef}
@@ -570,10 +576,9 @@ export const BlogForm: React.FC<BlogFormProps> = ({
               />
               <Button
                 type="button"
-                variant="outline"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isSubmitting || uploading}
-                className="whitespace-nowrap"
+                className="whitespace-nowrap bg-white hover:bg-gray-100 text-black border border-gray-300"
               >
                 {uploading ? (
                   <Loader2 className="w-4 h-4 mr-2 animate-spin" />
@@ -592,17 +597,16 @@ export const BlogForm: React.FC<BlogFormProps> = ({
       {/* Phần ngôn ngữ với tabs */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h3 className="text-lg font-medium flex items-center gap-2">
+          <h3 className="text-lg font-medium flex items-center gap-2 text-black">
             <Globe className="w-5 h-5" />
             Nội dung đa ngôn ngữ
           </h3>
           <div className="flex items-center gap-3">
             <Button
               type="button"
-              variant="outline"
               onClick={handleAutoTranslate}
               disabled={isTranslating || isSubmitting || uploading}
-              className="flex items-center gap-2"
+              className="flex items-center gap-2 bg-white hover:bg-gray-100 text-black border border-gray-300"
             >
               {isTranslating ? (
                 <>
@@ -616,24 +620,24 @@ export const BlogForm: React.FC<BlogFormProps> = ({
                 </>
               )}
             </Button>
-            <div className="text-sm text-gray-500">
+            <div className="text-sm text-gray-600">
               <span className="font-medium">Lưu ý:</span> Tiếng Việt là bắt buộc
             </div>
           </div>
         </div>
 
         <Tabs value={activeLanguage} onValueChange={(value) => setActiveLanguage(value as Language)}>
-          <TabsList className="grid w-full grid-cols-2">
-            <TabsTrigger value="vi" className="flex items-center gap-2">
+          <TabsList className="grid w-full grid-cols-2 bg-white border border-gray-300">
+            <TabsTrigger value="vi" className="flex items-center gap-2 text-black data-[state=active]:bg-red-600 data-[state=active]:text-white">
               🇻🇳 Tiếng Việt
               {!formData.title_vi && (
-                <span className="text-xs text-red-500">(Bắt buộc)</span>
+                <span className="text-xs text-red-500 data-[state=active]:text-white">(Bắt buộc)</span>
               )}
             </TabsTrigger>
-            <TabsTrigger value="en" className="flex items-center gap-2">
+            <TabsTrigger value="en" className="flex items-center gap-2 text-black data-[state=active]:bg-red-600 data-[state=active]:text-white">
               🇺🇸 English
               {!formData.title_en && (
-                <span className="text-xs text-gray-500">(Tùy chọn)</span>
+                <span className="text-xs text-gray-500 data-[state=active]:text-red-100">(Tùy chọn)</span>
               )}
             </TabsTrigger>
           </TabsList>
@@ -649,21 +653,21 @@ export const BlogForm: React.FC<BlogFormProps> = ({
       </div>
 
       {/* Tóm tắt SEO Score cho ngôn ngữ đang chọn */}
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-        <h4 className="font-medium text-blue-800 mb-2 flex items-center gap-2">
+      <div className="bg-red-50 border border-red-200 rounded-lg p-4">
+        <h4 className="font-medium text-red-800 mb-2 flex items-center gap-2">
           📊 Điểm SEO ước tính ({activeLanguage === 'vi' ? 'Tiếng Việt' : 'English'})
         </h4>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {Object.entries(seoChecks[activeLanguage]).map(([key, value]) => (
             <div key={key} className="flex items-center gap-2">
-              <div className={`h-3 w-3 rounded-full ${value ? 'bg-green-500' : 'bg-gray-300'}`} />
-              <span className="text-sm text-blue-700 capitalize">
+              <div className={`h-3 w-3 rounded-full ${value ? 'bg-red-600' : 'bg-gray-300'}`} />
+              <span className="text-sm text-red-700 capitalize">
                 {key.replace('has', '').replace(/([A-Z])/g, ' $1').trim()}
               </span>
             </div>
           ))}
         </div>
-        <p className="text-xs text-blue-600 mt-3">
+        <p className="text-xs text-red-600 mt-3">
           Điểm SEO cao giúp bài viết dễ được tìm thấy trên Google.
         </p>
       </div>
@@ -676,28 +680,27 @@ export const BlogForm: React.FC<BlogFormProps> = ({
       )}
 
       {/* Action Buttons */}
-      <div className="flex justify-between items-center pt-4 border-t">
-        <div className="text-sm text-gray-500">
+      <div className="flex justify-between items-center pt-4 border-t border-gray-200">
+        <div className="text-sm text-gray-600">
           <p>💡 <strong>Lưu ý:</strong> Tiếng Việt là bắt buộc để bài viết hiển thị trên website.</p>
         </div>
-        
+
         <div className="flex space-x-3">
           {onCancel && (
             <Button
               type="button"
-              variant="outline"
               onClick={onCancel}
               disabled={isSubmitting || uploading}
-              className='hover:bg-gray-800'
+              className='bg-white text-black border border-gray-300 hover:bg-gray-100'
             >
               Hủy
             </Button>
           )}
 
-          <Button 
-            type="submit" 
+          <Button
+            type="submit"
             disabled={isSubmitting || uploading}
-            className="min-w-[120px]"
+            className="min-w-[120px] bg-red-600 hover:bg-red-700 text-white"
           >
             {isSubmitting ? (
               <>
