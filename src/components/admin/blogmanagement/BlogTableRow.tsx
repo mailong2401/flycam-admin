@@ -34,7 +34,7 @@ export function BlogTableRow({
         <div className="flex items-center gap-3">
           <div 
             className="h-12 w-12 flex-shrink-0 rounded-md overflow-hidden cursor-pointer relative group"
-            onClick={() => onImagePreview(post.image || 'https://unsplash.com/photos/a-collection-of-objects-bsSxXkBQTB4', post.title)}
+            onClick={() => onImagePreview(post.image || 'https://unsplash.com/photos/a-collection-of-objects-bsSxXkBQTB4', post.title_vi)}
           >
             <img
               src={post.image || 'https://unsplash.com/photos/a-collection-of-objects-bsSxXkBQTB4'}
@@ -50,7 +50,7 @@ export function BlogTableRow({
           </div>
           <div className="min-w-0">
             <div className="font-medium text-gray-900 dark:text-white truncate">
-              {post.title}
+              {post.title_vi}
             </div>
             <div className="text-sm text-gray-500 line-clamp-1">
               {post.excerpt ? (

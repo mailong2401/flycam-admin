@@ -71,7 +71,7 @@ export function RecentPosts({ posts, onCreateNew, onViewAll }: RecentPostsProps)
                 <div className="flex items-start justify-between">
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-3 mb-2">
-                      <h4 className="font-medium text-foreground truncate">{post.title}</h4>
+                      <h4 className="font-medium text-foreground truncate">{post.title_vi}</h4>
                       <Badge variant={post.status === 'published' ? 'default' : 'secondary'}>
                         {post.status === 'published' ? 'Công khai' : 'Nháp'}
                       </Badge>
